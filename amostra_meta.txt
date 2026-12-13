@@ -1,0 +1,10 @@
+hostnames sampled: 1500  answered tools/list: 1415  tools: 12355
+servers with any tool _meta: 252
+most common _meta keys: [('securitySchemes', 943), ('ui', 550), ('openai/toolInvocation/invoked', 331), ('openai/toolInvocation/invoking', 331), ('openai/outputTemplate', 300), ('ui/resourceUri', 240), ('openai/widgetAccessible', 166), ('fastmcp', 128), ('agents-x402/paymentRequired', 39), ('agents-x402/priceUSD', 38), ('app.polyrank/access', 36), ('io.modelcontextprotocol/securitySchemes', 29)]
+tools with an aauth.dev key: 0
+servers declaring per-tool securitySchemes: 69  tools: 943
+scheme sets per tool: [(('oauth2',), 552), (('noauth',), 267), (('noauth', 'oauth2'), 124)]
+servers with a noauth-only tool: 38
+servers with a noauth-only tool and an oauth2-only tool: 20
+servers with a tool listing both noauth and oauth2: 29
+servers with tool annotations: 1138  keys: [('readOnlyHint', 9914), ('openWorldHint', 9359), ('destructiveHint', 8078), ('idempotentHint', 6860), ('title', 5202)]

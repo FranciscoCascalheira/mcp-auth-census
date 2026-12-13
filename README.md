@@ -33,6 +33,21 @@ Among the 16,907 working OAuth servers: 16,893 support PKCE S256, 16,139 dynamic
 2. **An open handshake says little about what an agent can actually do.** Over a fifth of readable open entries, and 28% of open hostnames, list tools that by name change something; about one in ten marks a tool destructive. But a manual look at eight of the most severe-looking cases found that six were safe by design: transfers that only build unsigned transactions, keys passed as arguments on every call, a demo with writes disabled, and live changes held for human approval. The other two listed destructive tools with no visible credential, so I wrote privately to both operators. Both answered the same day with the same design: the listing is open on purpose, so that registries and clients can see the catalogue without an account, and every `tools/call` without a session or key returns 401. One also returns a `WWW-Authenticate` header pointing to its resource metadata (RFC 9728), even for calls hidden in a JSON-RPC batch, and added a `security.txt` the same day. As one of them put it, the list is the catalogue, not the keyring. So all eight were safe. The gap is that the protocol gives a client no way to know this before calling a tool: an open `tools/list` looks the same whether the calls behind it are protected or not.
 3. **Where OAuth exists, it mostly follows the spec, and a handful of operators carry most of it.** Over 99.9% of working OAuth servers support S256; the most common authorization server alone fronts 1,887 of the 16,907 (about 11%). Of the 815 broken setups, 573 advertise nothing usable at all and 128 publish resource metadata naming an authorization server whose own metadata did not load.
 
+## Per-tool authentication declarations (sample, 13 December 2026)
+
+A second pass re-read the tool list of 1,500 open hostnames picked at random from the census, one entry per hostname, with the same two requests (`amostra_meta.py`; output in `amostra_meta.txt`). 1,415 answered, listing 12,355 tools.
+
+- 69 servers (4.9%) declare authentication per tool, with `securitySchemes` in the tool's `_meta` (943 tools). 29 of those tools use the key `io.modelcontextprotocol/securitySchemes`.
+- Per tool, the declared set is `oauth2` alone on 552 tools, `noauth` alone on 267, and both `noauth` and `oauth2` on 124.
+- 38 of the 69 servers mark at least one tool `noauth`. 20 serve a `noauth` tool next to an `oauth2`-only tool, and 29 have a tool that accepts either.
+- No tool carries an `aauth.dev/` key yet.
+
+Limits of the sample: open servers only, since an anonymous client cannot read a protected tool list; the first page of `tools/list` only; one snapshot.
+
+## What this means for AAuth
+
+[AAuth R3](https://openid.net/specs/aauth-r3-1_0.html) already lets an MCP server state what each tool requires, with the `aauth.dev/access-mode` key in the tool's `_meta` (Operation Access Annotations). The two operators' design, an open catalogue with protected calls, is what those annotations describe. The sample shows servers already publishing per-tool declarations of this kind, and using two things the R3 annotation does not offer yet, the two gaps raised in [openid/aauth-r3#3](https://github.com/openid/aauth-r3/issues/3): a value for "no credential needed" (`noauth`), and more than one accepted credential on the same tool.
+
 ## Limits
 
 - An open server may be public on purpose (documentation search, calculators). Open is not a vulnerability.
