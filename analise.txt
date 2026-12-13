@@ -1,0 +1,21 @@
+servidores no registo com endereço remoto: 61372
+categorias: [('open', 33677), ('oauth_ok', 16907), ('auth_other', 3505), ('http_404', 1873), ('unreachable', 1695), ('oauth_broken', 815), ('http_429', 661), ('template', 495), ('http_503', 299), ('http_502', 230), ('http_400', 198), ('http_402', 163), ('http_405', 152), ('http_530', 146), ('http_200', 139), ('http_308', 101), ('http_410', 101), ('http_500', 72), ('http_307', 70), ('http_525', 15), ('http_451', 13), ('http_202', 11), ('http_522', 10), ('http_526', 6), ('http_421', 5), ('http_521', 4), ('http_406', 3), ('http_504', 3), ('http_523', 3)]
+respondem ao MCP (vivos): 54904 89.5%
+  open: 33677 (61.3% dos vivos)
+  oauth_ok: 16907 (30.8% dos vivos)
+  oauth_broken: 815 (1.5% dos vivos)
+  auth_other: 3505 (6.4% dos vivos)
+abertos com lista de ferramentas legível: 31145
+  com pelo menos uma ferramenta de escrita pelo nome: 7116 22.8%
+  com destructiveHint declarado: 2755 8.8%
+  ferramentas no total: 327710
+  verbos de escrita mais comuns: [('create', 3653), ('submit', 1648), ('update', 1321), ('delete', 980), ('set', 937), ('add', 815), ('send', 744), ('post', 611), ('run', 589), ('cancel', 507), ('remove', 334), ('publish', 283), ('book', 281), ('upload', 230), ('edit', 185)]
+OAuth a funcionar: 16907
+  com cabeçalho resource_metadata (spec 2025-06-18): 14729
+  S256: 16893  DCR: 16139  CIMD: 7989  issuer diferente: 40
+  servidores de autorização mais usados: [('console-backend.apify.com', 1887), ('cotlet.dev', 298), ('api.universalmcp.app', 69), ('thecompanyatlas.com', 47), ('bumiatlas.com', 45), ('gotsimplified.com', 30), ('auth.smithery.ai', 25), ('mcp.nexlab.net', 24), ('mcp.adelyons.com', 21), ('multiplewords.in', 16), ('api.mcpbundles.com', 16), ('mcp.superagnt.com', 14)]
+OAuth partido: 815 [('-/-/-', 573), ('rm/prm/as', 128), ('rm/prm/-', 44), ('rm/-/-', 43), ('-/prm/-', 17), ('-/prm/as', 10)]
+http em vez de https (vivos): 0
+domínios com mais entradas: [('workers.dev', 4680), ('pipeworx.io', 2176), ('usefulapi.io', 1987), ('apify.com', 1895), ('mcp.ai', 1122), ('co.uk', 597), ('vercel.app', 545), ('cotlet.dev', 492), ('apify.actor', 447), ('onrender.com', 397), ('railway.app', 341), ('zovo.one', 314)]
+hostnames vivos: 42206  abertos: 24497 58.0%
+hostnames abertos com lista legível: 22570  com escrita: 6372 28.2%  com destructiveHint: 2463 10.9%
