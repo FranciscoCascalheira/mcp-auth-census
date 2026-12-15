@@ -1,0 +1,3 @@
+open hostnames with a readable tool list: 22570
+  with a money-moving tool name: 1004 4.4%
+  of those, marking any tool destructiveHint: 346 34%

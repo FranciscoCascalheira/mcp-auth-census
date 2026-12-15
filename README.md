@@ -48,6 +48,16 @@ Limits of the sample: open servers only, since an anonymous client cannot read a
 
 [AAuth R3](https://openid.net/specs/aauth-r3-1_0.html) already lets an MCP server state what each tool requires, with the `aauth.dev/access-mode` key in the tool's `_meta` (Operation Access Annotations). The two operators' design, an open catalogue with protected calls, is what those annotations describe. The sample shows servers already publishing per-tool declarations of this kind, and using two things the R3 annotation does not offer yet, the two gaps raised in [openid/aauth-r3#3](https://github.com/openid/aauth-r3/issues/3): a value for "no credential needed" (`noauth`), and more than one accepted credential on the same tool.
 
+## Tools that buy, pay or move money (15 December 2026)
+
+`dinheiro.py` reads the census output again, sending nothing, and looks for tool names that buy, pay or move money: names that start with `pay`, `buy`, `purchase`, `refund`, `withdraw`, `payout` or `transfer`, or with an action verb (`create`, `send`, `place`, `complete`, ...) followed by a word such as `payment`, `order`, `checkout` or `invoice`. Output in `dinheiro.txt`.
+
+- 1,004 of the 22,570 open hostnames with a readable tool list (4.4%) list at least one such tool.
+- 346 of those (34%) mark any tool `destructiveHint`.
+- I read the tool names of 50 of them, picked at random. 20 name a direct payment, purchase or transfer (`pay_x402_invoice`, `buy_credits`, `transfer_trc20`, `process_payment`). 24 create an order, checkout link or invoice for someone to pay. 6 are false positives, such as `transfer_event_to_cohost` or `pay_stats`.
+
+Limits: names only, so this says what a tool claims to do, not what it does; the census stored the first 40 tool names of each entry; and, as above, I did not test whether the calls themselves are protected. The sample's hostnames are left out on purpose.
+
 ## Limits
 
 - An open server may be public on purpose (documentation search, calculators). Open is not a vulnerability.
