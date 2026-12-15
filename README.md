@@ -65,3 +65,9 @@ Limits: names only, so this says what a tool claims to do, not what it does; the
 - Registry entries are noisy. Many entries share a hostname or platform (`workers.dev` alone has 4,680), so counts are of entries, not independent operators. The hostname columns above correct for most of this.
 - A server that answered `initialize` without authentication may still require credentials on tool calls; I did not test that, and the manual check above (plus two operators' confirmations) suggests many do.
 - A single snapshot, from one network location.
+
+## Corrections and other cuts
+
+If a number here is wrong, or you want a different cut of the data (one platform, one tool category, one auth pattern), open an issue. I will rerun it, and I plan a second pass at the end of January 2027 to see what changed.
+
+Francisco Cascalheira, software engineer working on how agents authenticate. [franciscocascalheira.com](https://www.franciscocascalheira.com)
